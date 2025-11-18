@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Plinko Pyramid</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="game-container"></div>
+    
+    <div id="ui-layer">
+      <div class="panel">
+        <h1>3D Plinko</h1>
+        <div class="stats">
+          <div class="stat-box">
+            <span class="label">Balance</span>
+            <span class="value" id="balance">1000.00</span>
+          </div>
+          <div class="stat-box">
+            <span class="label">Last Win</span>
+            <span class="value" id="last-win">0.00</span>
+          </div>
+          <div class="stat-box">
+            <span class="label">Multiplier</span>
+            <span class="value" id="last-mult">-</span>
+          </div>
+        </div>
+        
+        <div class="controls">
+          <div class="input-group">
+            <label>Bet Amount</label>
+            <input type="number" id="bet-amount" value="10" min="1" />
+          </div>
+          <button id="drop-btn">DROP BALL</button>
+          
+          <div class="input-group" style="margin-top: 10px;">
+            <label>Add Credits</label>
+            <div style="display: flex; gap: 5px;">
+              <input type="number" id="add-amount" value="1000" min="1" style="width: 100%;" />
+              <button id="add-balance-btn" class="secondary-btn" style="width: auto; padding: 0 15px;">ADD</button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="legend">
+          <h3>Multiplier Range</h3>
+          <div class="gradient-bar"></div>
+          <div class="legend-labels">
+            <span>0.2x</span>
+            <span>10x</span>
+          </div>
+        </div>
+
+        <div class="history-section">
+          <h3>History</h3>
+          <div id="history-wheel" class="history-wheel">
+            <!-- History items will be injected here -->
+            <div class="history-item empty">-</div>
+            <div class="history-item empty">-</div>
+            <div class="history-item empty">-</div>
+            <div class="history-item empty">-</div>
+            <div class="history-item empty">-</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
